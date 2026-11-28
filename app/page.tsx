@@ -28,7 +28,7 @@ export default function Home() {
           Tertarik berkolaborasi? Hubungi saya lewat email atau GitHub.
         </p>
         <div className="mt-4 flex gap-4">
-          <a href="mailto:emailkamu@example.com" className="underline">
+          <a href="mailto:bresmanrendy006@gmail.com" className="underline">
             Email
           </a>
           <a
