@@ -99,6 +99,7 @@ export default function HeroCharacter() {
             alt="Karakter Rendy"
             width={502}
             height={900}
+            sizes="(min-width: 640px) 224px, 176px"
             priority
             className="h-auto w-full drop-shadow-xl"
           />

@@ -33,7 +33,7 @@ export default async function ProjectPage({
     <main className="mx-auto max-w-4xl px-6 py-16">
       <Link
         href="/#projects"
-        className="text-sm text-neutral-500 hover:underline"
+        className="text-sm text-neutral-600 hover:underline dark:text-neutral-400"
       >
         &larr; Kembali
       </Link>
@@ -43,7 +43,7 @@ export default async function ProjectPage({
         {project.summary}
       </p>
       {project.context && (
-        <p className="mt-3 text-sm text-neutral-500">{project.context}</p>
+        <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">{project.context}</p>
       )}
 
       <ul className="mt-5 flex flex-wrap gap-2">

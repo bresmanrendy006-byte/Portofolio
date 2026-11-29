@@ -16,7 +16,10 @@ export default function HeroText() {
 
   return (
     <motion.div variants={container} initial="hidden" animate="show">
-      <motion.p variants={item} className="text-sm text-neutral-500">
+      <motion.p
+        variants={item}
+        className="text-sm text-neutral-600 dark:text-neutral-400"
+      >
         Halo, saya
       </motion.p>
       <motion.h1

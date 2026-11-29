@@ -36,7 +36,9 @@ export default function NotFoundContent() {
         </motion.div>
       </motion.div>
 
-      <p className="mt-6 text-sm text-neutral-500">Error 404</p>
+      <p className="mt-6 text-sm text-neutral-600 dark:text-neutral-400">
+        Error 404
+      </p>
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
         Waduh, halamannya tidak ada
       </h1>

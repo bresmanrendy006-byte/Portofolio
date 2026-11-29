@@ -42,7 +42,7 @@ export default function CertificateCard({ cert }: { cert: Certificate }) {
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
             {cert.issuer} · {cert.year}
           </p>
-          <p className="mt-2 text-xs text-neutral-500">Klik untuk memperbesar</p>
+          <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">Klik untuk memperbesar</p>
         </button>
 
         {cert.credentialUrl && (
