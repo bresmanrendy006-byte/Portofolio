@@ -10,9 +10,9 @@ export default function NotFoundContent() {
   const [fallen, setFallen] = useState(false);
 
   return (
-    <main className="mx-auto flex min-h-[70vh] max-w-4xl flex-col items-center justify-center px-6 py-20 text-center">
+    <main className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-4xl flex-col items-center justify-center px-6 py-10 text-center">
       <motion.div
-        className="w-40 cursor-pointer select-none sm:w-52"
+        className="w-32 cursor-pointer select-none sm:w-40"
         initial={reduce ? false : { opacity: 0, y: -80, rotate: -8 }}
         animate={{ opacity: 1, y: 0, rotate: 0 }}
         transition={{ type: "spring", stiffness: 120, damping: 12 }}
