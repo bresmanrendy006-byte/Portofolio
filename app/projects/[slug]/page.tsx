@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
+import ProjectGallery from "@/components/ProjectGallery";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -69,20 +70,9 @@ export default async function ProjectPage({
         )}
       </div>
 
-      {project.images && project.images.length > 0 && (
-        <div className="mt-10 flex gap-4 overflow-x-auto pb-2">
-          {project.images.map((img) => (
-            <Image
-              key={img.src}
-              src={img.src}
-              alt={img.alt}
-              width={img.width}
-              height={img.height}
-              className="h-[420px] w-auto shrink-0 rounded-xl border border-neutral-200 dark:border-neutral-800"
-            />
-          ))}
-        </div>
-      )}
+        {project.images && project.images.length > 0 && (
+        <ProjectGallery images={project.images} />
+        )}
 
       <section className="mt-12 max-w-3xl">
         <h2 className="text-xl font-semibold">Masalah</h2>
