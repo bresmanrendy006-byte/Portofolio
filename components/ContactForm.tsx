@@ -22,10 +22,14 @@ export default function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const json = await res.json();
+
+      // Parse aman: respons bisa saja bukan JSON
+      const json: { error?: string } | null = await res
+        .json()
+        .catch(() => null);
 
       if (!res.ok) {
-        setError(json.error ?? "Terjadi kesalahan");
+        setError(json?.error ?? "Terjadi kesalahan. Coba lagi nanti.");
         setStatus("error");
         return;
       }
@@ -33,7 +37,7 @@ export default function ContactForm() {
       form.reset();
       setStatus("success");
     } catch {
-      setError("Gagal terhubung ke server");
+      setError("Gagal terhubung ke server. Periksa koneksi internetmu.");
       setStatus("error");
     }
   }
@@ -47,7 +51,15 @@ export default function ContactForm() {
         <label htmlFor="name" className="mb-1 block text-sm">
           Nama
         </label>
-        <input id="name" name="name" required className={inputClass} />
+        <input
+          id="name"
+          name="name"
+          required
+          minLength={2}
+          maxLength={80}
+          autoComplete="name"
+          className={inputClass}
+        />
       </div>
 
       <div>
@@ -59,6 +71,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           required
+          autoComplete="email"
           className={inputClass}
         />
       </div>
@@ -72,18 +85,25 @@ export default function ContactForm() {
           name="message"
           rows={5}
           required
+          minLength={10}
+          maxLength={2000}
           className={inputClass}
         />
       </div>
 
-      {/* Honeypot: disembunyikan dari pengguna */}
-      <input
-        name="website"
-        tabIndex={-1}
-        autoComplete="off"
+      {/* Honeypot: di luar layar (bukan display:none) agar bot tetap mengisinya */}
+      <div
         aria-hidden="true"
-        className="hidden"
-      />
+        className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+      >
+        <label htmlFor="website">Jangan diisi</label>
+        <input
+          id="website"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
 
       <button
         type="submit"
@@ -94,9 +114,18 @@ export default function ContactForm() {
       </button>
 
       {status === "success" && (
-        <p className="text-sm text-green-600">Pesan terkirim. Terima kasih!</p>
+        <p
+          role="status"
+          className="text-sm text-green-700 dark:text-green-400"
+        >
+          Pesan terkirim. Terima kasih!
+        </p>
       )}
-      {status === "error" && <p className="text-sm text-red-600">{error}</p>}
+      {status === "error" && (
+        <p role="alert" className="text-sm text-red-700 dark:text-red-400">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

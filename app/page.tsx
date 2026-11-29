@@ -3,6 +3,7 @@ import { projects } from "@/lib/projects";
 import HeroCharacter from "@/components/HeroCharacter";
 import HeroText from "@/components/HeroText";
 import CertificatesSection from "@/components/CertificatesSection";
+import ContactForm from "@/components/ContactForm";
 
 export default function Home() {
   return (
@@ -26,9 +27,10 @@ export default function Home() {
       <section id="contact" className="mt-20 scroll-mt-20">
         <h2 className="text-2xl font-semibold">Kontak</h2>
         <p className="mt-4 text-neutral-600 dark:text-neutral-400">
-          Tertarik berkolaborasi? Hubungi saya lewat email atau GitHub.
+          Tertarik berkolaborasi? Kirim pesan lewat form di bawah, atau
+          hubungi saya lewat email dan GitHub.
         </p>
-        <div className="mt-4 flex gap-4">
+        <div className="mt-4 flex flex-wrap gap-4">
           <a href="mailto:bresmanrendy006@gmail.com" className="underline">
             bresmanrendy006@gmail.com
           </a>
@@ -39,6 +41,7 @@ export default function Home() {
             GitHub
           </a>
         </div>
+        <ContactForm />
       </section>
     </main>
   );
