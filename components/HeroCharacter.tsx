@@ -68,7 +68,7 @@ export default function HeroCharacter() {
   return (
     <motion.div
       ref={rootRef}
-      className="relative mx-auto w-44 cursor-pointer select-none sm:w-56"
+      className="relative isolate mx-auto w-44 cursor-pointer select-none sm:w-56"
       initial={reduce ? false : { opacity: 0, y: 40 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: "easeOut" }}
@@ -77,9 +77,19 @@ export default function HeroCharacter() {
       onTapStart={() => setExcited(true)}
       onTap={() => setExcited(false)}
     >
+      {/* Glow gradien di belakang karakter */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[85%] w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(99,102,241,0.28),rgba(236,72,153,0.14)_55%,transparent_100%)] dark:bg-[radial-gradient(closest-side,rgba(99,102,241,0.42),rgba(236,72,153,0.22)_55%,transparent_100%)]"
+        animate={
+          reduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }
+        }
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+      />
+
       {/* Lapisan ikut kursor */}
       <motion.div style={reduce ? undefined : { x, y, rotate }}>
-        {/* Lapisan mengambang (tidak diubah) */}
+        {/* Lapisan mengambang */}
         <motion.div
           animate={reduce ? undefined : { y: [0, -8, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
