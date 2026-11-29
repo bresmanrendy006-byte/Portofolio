@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -28,7 +29,7 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
+    <main className="mx-auto max-w-4xl px-6 py-16">
       <Link
         href="/#projects"
         className="text-sm text-neutral-500 hover:underline"
@@ -40,6 +41,9 @@ export default async function ProjectPage({
       <p className="mt-3 text-lg text-neutral-600 dark:text-neutral-400">
         {project.summary}
       </p>
+      {project.context && (
+        <p className="mt-3 text-sm text-neutral-500">{project.context}</p>
+      )}
 
       <ul className="mt-5 flex flex-wrap gap-2">
         {project.stack.map((tech) => (
@@ -65,32 +69,47 @@ export default async function ProjectPage({
         )}
       </div>
 
-      <section className="mt-12">
+      {project.images && project.images.length > 0 && (
+        <div className="mt-10 flex gap-4 overflow-x-auto pb-2">
+          {project.images.map((img) => (
+            <Image
+              key={img.src}
+              src={img.src}
+              alt={img.alt}
+              width={img.width}
+              height={img.height}
+              className="h-[420px] w-auto shrink-0 rounded-xl border border-neutral-200 dark:border-neutral-800"
+            />
+          ))}
+        </div>
+      )}
+
+      <section className="mt-12 max-w-3xl">
         <h2 className="text-xl font-semibold">Masalah</h2>
         <p className="mt-2 text-neutral-600 dark:text-neutral-400">
           {project.problem}
         </p>
       </section>
 
-      <section className="mt-8">
+      <section className="mt-8 max-w-3xl">
         <h2 className="text-xl font-semibold">Solusi</h2>
         <p className="mt-2 text-neutral-600 dark:text-neutral-400">
           {project.solution}
         </p>
       </section>
 
-      <section className="mt-8">
+      <section className="mt-8 max-w-3xl">
         <h2 className="text-xl font-semibold">Keputusan Teknis</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-600 dark:text-neutral-400">
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-neutral-600 dark:text-neutral-400">
           {project.decisions.map((d) => (
             <li key={d}>{d}</li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-8">
+      <section className="mt-8 max-w-3xl">
         <h2 className="text-xl font-semibold">Hasil</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-neutral-600 dark:text-neutral-400">
+        <ul className="mt-2 list-disc space-y-2 pl-5 text-neutral-600 dark:text-neutral-400">
           {project.results.map((r) => (
             <li key={r}>{r}</li>
           ))}
