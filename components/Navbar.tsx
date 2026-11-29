@@ -12,7 +12,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/80 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/80">
       <nav className="mx-auto flex max-w-4xl items-center justify-between px-6 py-3">
         <Link href="/" className="font-semibold">
-          NamaKamu
+          Rendy Bresman S
         </Link>
         <div className="flex items-center gap-6 text-sm">
           {links.map((l) => (

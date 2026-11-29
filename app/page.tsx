@@ -7,7 +7,7 @@ export default function Home() {
     <main className="mx-auto max-w-4xl px-6 py-20">
       <section>
         <p className="text-sm text-neutral-500">Halo, saya</p>
-        <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Nama Kamu</h1>
+        <h1 className="mt-2 text-4xl font-bold sm:text-5xl">Rendy Bresman S</h1>
         <p className="mt-4 max-w-xl text-lg text-neutral-600 dark:text-neutral-400">
           Developer yang fokus membangun produk web yang cepat dan mudah
           digunakan.
