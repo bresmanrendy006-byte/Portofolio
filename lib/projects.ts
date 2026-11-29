@@ -1,3 +1,16 @@
+export type Project = {
+    slug: string;
+    title: string;
+    summary: string;
+    stack: string[];
+    demoUrl?: string;
+    repoUrl?: string;
+    problem: string;
+    solution: string;
+    decisions: string[];
+    results: string[];
+};
+
 export const projects: Project[] = [
   {
     slug: "future-evidence",
