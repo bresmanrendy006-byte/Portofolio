@@ -2,6 +2,7 @@ import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/lib/projects";
 import HeroCharacter from "@/components/HeroCharacter";
 import HeroText from "@/components/HeroText";
+import CertificatesSection from "@/components/CertificatesSection";
 
 export default function Home() {
   return (
@@ -19,6 +20,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <CertificatesSection />
 
       <section id="contact" className="mt-20 scroll-mt-20">
         <h2 className="text-2xl font-semibold">Kontak</h2>
