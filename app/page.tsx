@@ -1,6 +1,5 @@
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/lib/projects";
-import ContactForm from "@/components/ContactForm";
 
 export default function Home() {
   return (
@@ -40,7 +39,6 @@ export default function Home() {
           </a>
         </div>
 
-        <ContactForm />
       </section>
     </main>
   );
