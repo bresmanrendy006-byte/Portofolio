@@ -26,13 +26,13 @@ export default function CertificateCard({ cert }: { cert: Certificate }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={`Perbesar sertifikat ${cert.title}`}
+          aria-label={`Enlarge certificate ${cert.title}`}
           className="group block w-full text-left"
         >
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-neutral-100 dark:bg-neutral-900">
             <Image
               src={cert.image}
-              alt={`Sertifikat ${cert.title}`}
+              alt={`Certificate ${cert.title}`}
               fill
               sizes="(min-width: 640px) 50vw, 100vw"
               className="object-contain transition duration-300 group-hover:scale-105"
@@ -40,9 +40,11 @@ export default function CertificateCard({ cert }: { cert: Certificate }) {
           </div>
           <h3 className="mt-3 font-semibold">{cert.title}</h3>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            {cert.issuer} · {cert.year}
+            {cert.issuer} &middot; {cert.year}
           </p>
-          <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">Klik untuk memperbesar</p>
+          <p className="mt-2 text-xs text-neutral-600 dark:text-neutral-400">
+            Click to enlarge
+          </p>
         </button>
 
         {cert.credentialUrl && (
@@ -52,7 +54,7 @@ export default function CertificateCard({ cert }: { cert: Certificate }) {
             rel="noopener noreferrer"
             className="mt-2 inline-block text-sm underline"
           >
-            Verifikasi kredensial
+            Verify credential
           </a>
         )}
       </div>
@@ -67,7 +69,7 @@ export default function CertificateCard({ cert }: { cert: Certificate }) {
         >
           <Image
             src={cert.image}
-            alt={`Sertifikat ${cert.title}`}
+            alt={`Certificate ${cert.title}`}
             width={1600}
             height={1131}
             className="h-auto max-h-[90vh] w-auto max-w-full rounded-lg object-contain"
@@ -75,10 +77,10 @@ export default function CertificateCard({ cert }: { cert: Certificate }) {
           <button
             type="button"
             onClick={() => setOpen(false)}
-            aria-label="Tutup"
+            aria-label="Close"
             className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-sm font-medium text-black"
           >
-            Tutup
+            Close
           </button>
         </div>
       )}

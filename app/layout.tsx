@@ -23,12 +23,12 @@ export const metadata: Metadata = {
     template: "%s | Rendy Bresman S",
   },
   description:
-    "Portofolio Rendy Bresman S, developer yang fokus membangun produk web yang cepat dan mudah digunakan.",
+    "Portfolio of Rendy Bresman S, a developer focused on building fast, easy-to-use web products.",
   openGraph: {
     title: "Rendy Bresman S | Developer",
-    description: "Portofolio developer: proyek, studi kasus, dan kontak.",
+    description: "Developer portfolio: projects, case studies, and contact.",
     type: "website",
-    locale: "id_ID",
+    locale: "en_US",
   },
   twitter: { card: "summary_large_image" },
 };
@@ -37,7 +37,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider>
           <Navbar />

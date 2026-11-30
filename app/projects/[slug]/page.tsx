@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/lib/projects";
@@ -35,7 +34,7 @@ export default async function ProjectPage({
         href="/#projects"
         className="text-sm text-neutral-600 hover:underline dark:text-neutral-400"
       >
-        &larr; Kembali
+        &larr; Back
       </Link>
 
       <h1 className="mt-6 text-3xl font-bold sm:text-4xl">{project.title}</h1>
@@ -43,7 +42,9 @@ export default async function ProjectPage({
         {project.summary}
       </p>
       {project.context && (
-        <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">{project.context}</p>
+        <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
+          {project.context}
+        </p>
       )}
 
       <ul className="mt-5 flex flex-wrap gap-2">
@@ -70,26 +71,26 @@ export default async function ProjectPage({
         )}
       </div>
 
-        {project.images && project.images.length > 0 && (
+      {project.images && project.images.length > 0 && (
         <ProjectGallery images={project.images} />
-        )}
+      )}
 
       <section className="mt-12 max-w-3xl">
-        <h2 className="text-xl font-semibold">Masalah</h2>
+        <h2 className="text-xl font-semibold">Problem</h2>
         <p className="mt-2 text-neutral-600 dark:text-neutral-400">
           {project.problem}
         </p>
       </section>
 
       <section className="mt-8 max-w-3xl">
-        <h2 className="text-xl font-semibold">Solusi</h2>
+        <h2 className="text-xl font-semibold">Solution</h2>
         <p className="mt-2 text-neutral-600 dark:text-neutral-400">
           {project.solution}
         </p>
       </section>
 
       <section className="mt-8 max-w-3xl">
-        <h2 className="text-xl font-semibold">Keputusan Teknis</h2>
+        <h2 className="text-xl font-semibold">Technical Decisions</h2>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-neutral-600 dark:text-neutral-400">
           {project.decisions.map((d) => (
             <li key={d}>{d}</li>
@@ -98,7 +99,7 @@ export default async function ProjectPage({
       </section>
 
       <section className="mt-8 max-w-3xl">
-        <h2 className="text-xl font-semibold">Hasil</h2>
+        <h2 className="text-xl font-semibold">Results</h2>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-neutral-600 dark:text-neutral-400">
           {project.results.map((r) => (
             <li key={r}>{r}</li>

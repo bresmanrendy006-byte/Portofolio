@@ -43,7 +43,7 @@ export default function ProjectGallery({ images }: { images: Img[] }) {
             key={img.src}
             type="button"
             onClick={() => setIndex(i)}
-            aria-label={`Perbesar: ${img.alt}`}
+            aria-label={`Enlarge: ${img.alt}`}
             initial={reduce ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -83,7 +83,7 @@ export default function ProjectGallery({ images }: { images: Img[] }) {
             <>
               <button
                 type="button"
-                aria-label="Sebelumnya"
+                aria-label="Previous"
                 onClick={(e) => {
                   e.stopPropagation();
                   prev();
@@ -94,7 +94,7 @@ export default function ProjectGallery({ images }: { images: Img[] }) {
               </button>
               <button
                 type="button"
-                aria-label="Berikutnya"
+                aria-label="Next"
                 onClick={(e) => {
                   e.stopPropagation();
                   next();
@@ -108,11 +108,11 @@ export default function ProjectGallery({ images }: { images: Img[] }) {
 
           <button
             type="button"
-            aria-label="Tutup"
+            aria-label="Close"
             onClick={close}
             className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-sm font-medium text-black"
           >
-            Tutup
+            Close
           </button>
           <p className="absolute bottom-4 text-sm text-white/80">
             {index + 1} / {images.length}

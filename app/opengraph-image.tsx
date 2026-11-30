@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Portofolio Rendy Bresman S";
+export const alt = "Rendy Bresman S's portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,12 +19,12 @@ export default function OpengraphImage() {
           color: "#ededed",
         }}
       >
-        <div style={{ fontSize: 28, color: "#a3a3a3" }}>Portofolio</div>
+        <div style={{ fontSize: 28, color: "#a3a3a3" }}>Portfolio</div>
         <div style={{ fontSize: 88, fontWeight: 700, marginTop: 16 }}>
           Rendy Bresman S
         </div>
         <div style={{ fontSize: 36, color: "#a3a3a3", marginTop: 24 }}>
-          Developer web: cepat, rapi, mudah digunakan
+          Web developer: fast, clean, easy to use
         </div>
       </div>
     ),

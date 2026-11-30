@@ -3,9 +3,9 @@ import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/#projects", label: "Proyek" },
-  { href: "/#contact", label: "Kontak" },
-  { href: "/#certificates", label: "Sertifikat" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#contact", label: "Contact" },
+  { href: "/#certificates", label: "Certificates" },
 ];
 
 export default function Navbar() {

@@ -10,9 +10,9 @@ export default function CertificatesSection() {
     <section id="certificates" className="mt-20 scroll-mt-20">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-semibold">Sertifikat</h2>
+          <h2 className="text-2xl font-semibold">Certificates</h2>
           <p className="mt-2 text-neutral-600 dark:text-neutral-400">
-            Bukti proses belajar dan pencapaian saya.
+            Proof of my learning and achievements.
           </p>
         </div>
         <Image
