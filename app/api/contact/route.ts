@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact-schema";
 
-// Rate limit sederhana di memori (cukup untuk portofolio)
+// Simple in-memory rate limit (good enough for a portfolio)
 const hits = new Map<string, { count: number; resetAt: number }>();
 const LIMIT = 5;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -17,14 +17,14 @@ function isRateLimited(ip: string) {
   return entry.count > LIMIT;
 }
 
-// Hilangkan baris baru agar aman dipakai di subjek email
+// Strip newlines so the value is safe to use in an email subject
 const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0] ?? "unknown";
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: "Terlalu banyak percobaan. Coba lagi nanti." },
+      { error: "Too many attempts. Please try again later." },
       { status: 429 }
     );
   }
@@ -33,26 +33,40 @@ export async function POST(req: Request) {
   try {
     body = await req.json();
   } catch {
-    return NextResponse.json({ error: "Request tidak valid" }, { status: 400 });
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  // Honeypot: bots fill the hidden field. Reply "success" without sending anything.
+  if (
+    typeof body === "object" &&
+    body !== null &&
+    "website" in body &&
+    typeof (body as { website?: unknown }).website === "string" &&
+    (body as { website: string }).website.length > 0
+  ) {
+    return NextResponse.json({ ok: true });
   }
 
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "Data tidak valid" },
+      { error: parsed.error.issues[0]?.message ?? "Invalid data" },
       { status: 400 }
     );
   }
 
   const { name, email, message } = parsed.data;
 
-  // Rahasia hanya dibaca di server, tidak pernah dikirim ke browser
+  // Secrets are only read on the server, never sent to the browser
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;
   if (!apiKey || !to) {
-    console.error("Kontak: RESEND_API_KEY atau CONTACT_TO_EMAIL belum diatur");
+    console.error("Contact: RESEND_API_KEY or CONTACT_TO_EMAIL is not set");
     return NextResponse.json(
-      { error: "Layanan pesan belum tersedia. Silakan kirim lewat email." },
+      {
+        error:
+          "The message service is unavailable right now. Please email me directly.",
+      },
       { status: 500 }
     );
   }
@@ -76,16 +90,16 @@ export async function POST(req: Request) {
 
     if (!res.ok) {
       const detail = await res.text();
-      console.error("Kontak: Resend gagal", res.status, detail);
+      console.error("Contact: Resend failed", res.status, detail);
       return NextResponse.json(
-        { error: "Pesan gagal dikirim. Coba lagi nanti." },
+        { error: "Failed to send your message. Please try again later." },
         { status: 502 }
       );
     }
   } catch (err) {
-    console.error("Kontak: kesalahan jaringan ke Resend", err);
+    console.error("Contact: network error calling Resend", err);
     return NextResponse.json(
-      { error: "Pesan gagal dikirim. Coba lagi nanti." },
+      { error: "Failed to send your message. Please try again later." },
       { status: 502 }
     );
   }

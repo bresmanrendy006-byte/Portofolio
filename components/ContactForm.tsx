@@ -23,13 +23,13 @@ export default function ContactForm() {
         body: JSON.stringify(data),
       });
 
-      // Parse aman: respons bisa saja bukan JSON
+      // Safe parse: the response might not be JSON
       const json: { error?: string } | null = await res
         .json()
         .catch(() => null);
 
       if (!res.ok) {
-        setError(json?.error ?? "Terjadi kesalahan. Coba lagi nanti.");
+        setError(json?.error ?? "Something went wrong. Please try again later.");
         setStatus("error");
         return;
       }
@@ -37,7 +37,7 @@ export default function ContactForm() {
       form.reset();
       setStatus("success");
     } catch {
-      setError("Gagal terhubung ke server. Periksa koneksi internetmu.");
+      setError("Could not reach the server. Please check your connection.");
       setStatus("error");
     }
   }
@@ -49,7 +49,7 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="mt-6 max-w-lg space-y-4">
       <div>
         <label htmlFor="name" className="mb-1 block text-sm">
-          Nama
+          Name
         </label>
         <input
           id="name"
@@ -78,7 +78,7 @@ export default function ContactForm() {
 
       <div>
         <label htmlFor="message" className="mb-1 block text-sm">
-          Pesan
+          Message
         </label>
         <textarea
           id="message"
@@ -91,12 +91,12 @@ export default function ContactForm() {
         />
       </div>
 
-      {/* Honeypot: di luar layar (bukan display:none) agar bot tetap mengisinya */}
+      {/* Honeypot: off-screen (not display:none) so bots still fill it */}
       <div
         aria-hidden="true"
         className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
       >
-        <label htmlFor="website">Jangan diisi</label>
+        <label htmlFor="website">Leave this empty</label>
         <input
           id="website"
           name="website"
@@ -110,7 +110,7 @@ export default function ContactForm() {
         disabled={status === "loading"}
         className="rounded-lg bg-black px-4 py-2 text-sm font-medium text-white transition hover:opacity-80 disabled:opacity-50 dark:bg-white dark:text-black"
       >
-        {status === "loading" ? "Mengirim..." : "Kirim Pesan"}
+        {status === "loading" ? "Sending..." : "Send Message"}
       </button>
 
       {status === "success" && (
@@ -118,7 +118,7 @@ export default function ContactForm() {
           role="status"
           className="text-sm text-green-700 dark:text-green-400"
         >
-          Pesan terkirim. Terima kasih!
+          Message sent. Thank you!
         </p>
       )}
       {status === "error" && (
