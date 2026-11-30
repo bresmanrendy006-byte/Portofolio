@@ -59,7 +59,7 @@ export default function HeroScene() {
     <div
       ref={rootRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl dark:brightness-50"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl dark:brightness-[0.4]"
     >
       <motion.div
         className={layer}
@@ -100,6 +100,8 @@ export default function HeroScene() {
           className={img}
         />
       </motion.div>
+
+      <div className="absolute inset-0 hidden bg-gradient-to-r from-black/50 via-black/20 to-transparent dark:block" />
     </div>
   );
 }

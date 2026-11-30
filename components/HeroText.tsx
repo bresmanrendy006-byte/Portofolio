@@ -11,26 +11,30 @@ export default function HeroText() {
   };
   const item = {
     hidden: reduce ? { opacity: 1 } : { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const } },
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" as const },
+    },
   };
 
   return (
     <motion.div variants={container} initial="hidden" animate="show">
       <motion.p
         variants={item}
-        className="text-sm text-neutral-600 dark:text-neutral-400"
+        className="text-sm text-neutral-600 dark:text-neutral-300"
       >
         Hi, I&apos;m
       </motion.p>
       <motion.h1
         variants={item}
-        className="mt-2 text-4xl font-bold sm:text-4xl lg:text-5xl"
+        className="mt-2 text-4xl font-bold lg:text-5xl"
       >
-      Rendy Bresman&nbsp;S
+        Rendy Bresman&nbsp;S
       </motion.h1>
       <motion.p
         variants={item}
-        className="mt-4 max-w-xl text-lg text-neutral-600 dark:text-neutral-400"
+        className="mt-4 max-w-xl text-lg text-neutral-600 dark:text-neutral-300"
       >
         A developer focused on building fast, easy-to-use web products.
       </motion.p>
@@ -43,7 +47,7 @@ export default function HeroText() {
         </a>
         <a
           href="#contact"
-          className="rounded-lg border border-neutral-300 px-4 py-2 transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
+          className="rounded-lg border border-neutral-400 px-4 py-2 transition hover:bg-neutral-100 dark:border-neutral-500 dark:hover:bg-neutral-800"
         >
           Contact
         </a>
