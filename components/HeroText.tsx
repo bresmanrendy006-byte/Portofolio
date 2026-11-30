@@ -20,7 +20,7 @@ export default function HeroText() {
         variants={item}
         className="text-sm text-neutral-600 dark:text-neutral-400"
       >
-        Halo, saya
+        Hi, I&apos;m
       </motion.p>
       <motion.h1
         variants={item}
@@ -32,21 +32,20 @@ export default function HeroText() {
         variants={item}
         className="mt-4 max-w-xl text-lg text-neutral-600 dark:text-neutral-400"
       >
-        Developer yang fokus membangun produk web yang cepat dan mudah
-        digunakan.
+        A developer focused on building fast, easy-to-use web products.
       </motion.p>
       <motion.div variants={item} className="mt-6 flex gap-3 text-sm">
         <a
           href="#projects"
           className="rounded-lg bg-black px-4 py-2 font-medium text-white transition hover:opacity-80 dark:bg-white dark:text-black"
         >
-          Lihat Proyek
+          View Projects
         </a>
         <a
           href="#contact"
           className="rounded-lg border border-neutral-300 px-4 py-2 transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
         >
-          Kontak
+          Contact
         </a>
       </motion.div>
     </motion.div>

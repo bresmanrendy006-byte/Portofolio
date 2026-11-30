@@ -96,7 +96,7 @@ export default function HeroCharacter() {
         >
           <Image
             src={excited ? "/character/cheer.webp" : "/character/wave.webp"}
-            alt="Karakter Rendy"
+            alt="Rendy's character"
             width={502}
             height={900}
             sizes="(min-width: 640px) 224px, 176px"

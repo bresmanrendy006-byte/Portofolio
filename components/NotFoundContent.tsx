@@ -27,7 +27,7 @@ export default function NotFoundContent() {
         >
           <Image
             src={fallen ? "/character/fall.webp" : "/character/scared.webp"}
-            alt="Karakter Rendy tampak ketakutan karena halaman tidak ditemukan"
+            alt="Rendy's character looking scared because the page was not found"
             width={502}
             height={900}
             priority
@@ -40,11 +40,11 @@ export default function NotFoundContent() {
         Error 404
       </p>
       <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
-        Waduh, halamannya tidak ada
+        Oops, this page doesn&apos;t exist
       </h1>
       <p className="mt-4 max-w-md text-neutral-600 dark:text-neutral-400">
-        Alamat yang kamu tuju tidak ditemukan atau sudah dipindahkan. Yuk
-        kembali ke beranda.
+        The page you are looking for was not found or has been moved. Let&apos;s
+        head back home.
       </p>
 
       <div className="mt-6 flex gap-3 text-sm">
@@ -52,13 +52,13 @@ export default function NotFoundContent() {
           href="/"
           className="rounded-lg bg-black px-4 py-2 font-medium text-white transition hover:opacity-80 dark:bg-white dark:text-black"
         >
-          Kembali ke Beranda
+          Back to Home
         </Link>
         <Link
           href="/#projects"
           className="rounded-lg border border-neutral-300 px-4 py-2 transition hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-800"
         >
-          Lihat Proyek
+          View Projects
         </Link>
       </div>
     </main>

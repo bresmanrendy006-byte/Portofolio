@@ -14,7 +14,7 @@ export default function Home() {
       </section>
 
       <section id="projects" className="mt-20 scroll-mt-20">
-        <h2 className="text-2xl font-semibold">Proyek Pilihan</h2>
+        <h2 className="text-2xl font-semibold">Featured Projects</h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {projects.map((p) => (
             <ProjectCard key={p.slug} project={p} />
@@ -25,10 +25,10 @@ export default function Home() {
       <CertificatesSection />
 
       <section id="contact" className="mt-20 scroll-mt-20">
-        <h2 className="text-2xl font-semibold">Kontak</h2>
+        <h2 className="text-2xl font-semibold">Contact</h2>
         <p className="mt-4 text-neutral-600 dark:text-neutral-400">
-          Tertarik berkolaborasi? Kirim pesan lewat form di bawah, atau
-          hubungi saya lewat email dan GitHub.
+          Interested in collaborating? Send a message using the form below, or
+          reach me by email or GitHub.
         </p>
         <div className="mt-4 flex flex-wrap gap-4">
           <a href="mailto:bresmanrendy006@gmail.com" className="underline">
