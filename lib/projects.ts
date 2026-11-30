@@ -18,40 +18,40 @@ export const projects: Project[] = [
     slug: "napassehat",
     title: "NapasSehat",
     summary:
-      "Desain aplikasi mobile Android untuk memantau kualitas udara dan mengakses layanan kesehatan pernapasan saat kabut asap.",
+      "An Android mobile app design for monitoring air quality and accessing respiratory health services during haze.",
     context:
-      "Karya tim Awaysgreat (3 orang, D3 Teknologi Informasi, Institut Teknologi Del) untuk lomba UI/UX ELINATION 2026, sub-tema Future Healthy. Saya ketua tim.",
-    stack: ["Figma", "Prototyping", "WCAG", "Riset pengguna"],
+      "A project by team Awaysgreat (3 members, D3 Information Technology, Institut Teknologi Del) for the ELINATION 2026 UI/UX competition, sub-theme Future Healthy. I was the team leader.",
+    stack: ["Figma", "Prototyping", "WCAG", "User research"],
     problem:
-      "Informasi kualitas udara tersebar di banyak sumber, sulit dipahami orang awam, dan tidak langsung memberi tahu apa yang harus dilakukan. Targetnya pekerja kantoran, buruh pabrik, dan warga di daerah rawan kabut asap.",
+      "Air quality information is scattered across many sources, hard for ordinary people to understand, and does not tell them what to do right away. The target users are office workers, factory workers, and residents of haze-prone areas.",
     solution:
-      "NapasSehat menerjemahkan angka ISPU dan PM2,5 menjadi kategori yang jelas, lengkap dengan peringatan dini, rekomendasi tindakan, peta titik panas, dan akses ke fasilitas kesehatan terdekat.",
+      "NapasSehat turns ISPU and PM2.5 numbers into clear categories, complete with early warnings, action recommendations, a hotspot map, and access to the nearest health facilities.",
     decisions: [
-      "Memakai warna kategori ISPU resmi sebagai bahasa visual utama, bukan palet bebas, karena pengguna sudah mengenal kode warna itu dari sumber resmi dan langsung paham tingkat bahayanya.",
-      "Menghitung kontras semua pasangan warna teks dan latar dengan standar WCAG (misalnya hijau utama pada putih 7,49:1) supaya tetap mudah dibaca.",
-      "Setiap kategori selalu disertai label teks dan ikon, jadi informasi tidak bergantung pada warna dan tetap bisa dipakai pengguna buta warna.",
-      "Menetapkan acuan tunggal di awal (ukuran frame 412 × 917, istilah, dan data contoh) lalu mencocokkan proposal, prototype, dan presentasi terhadapnya, karena waktu finalis hanya sekitar lima hari.",
+      "Used the official ISPU category colors as the main visual language instead of a free palette, because users already know this color code from official sources and understand the danger level immediately.",
+      "Calculated the contrast of every text and background color pair against the WCAG standard (for example, the primary green on white at 7.49:1) so everything stays easy to read.",
+      "Every category always comes with a text label and an icon, so the information does not depend on color alone and remains usable for color-blind users.",
+      "Set a single reference at the start (frame size 412 × 917, terminology, and sample data), then checked the proposal, prototype, and presentation against it, because the finalists only had about five days.",
     ],
     results: [
-      "Juara 3 Lomba UI/UX ELINATION 2026, DPTEI Fakultas Teknik UNY",
-      "Menyelesaikan proposal final, prototype, dan presentasi dalam sekitar lima hari",
+      "3rd Place, ELINATION 2026 UI/UX Competition, DPTEI, Faculty of Engineering, UNY",
+      "Completed the final proposal, prototype, and presentation in about five days",
     ],
     images: [
       {
         src: "/projects/napassehat/pengantar.webp",
-        alt: "Layar pengantar NapasSehat",
+        alt: "NapasSehat intro screen",
         width: 412,
         height: 917,
       },
       {
         src: "/projects/napassehat/beranda.webp",
-        alt: "Beranda NapasSehat dengan kategori Tidak sehat",
+        alt: "NapasSehat home screen showing the Unhealthy category",
         width: 413,
         height: 917,
       },
       {
         src: "/projects/napassehat/peta.webp",
-        alt: "Peta titik panas NapasSehat",
+        alt: "NapasSehat hotspot map",
         width: 452,
         height: 924,
       },
@@ -61,16 +61,16 @@ export const projects: Project[] = [
     slug: "future-evidence",
     title: "Future Evidence",
     summary:
-      "Aplikasi untuk merapikan dan menyajikan bukti pencapaian, supaya mudah dinilai saat seleksi lomba, magang, dan pekerjaan.",
+      "An app that organizes and presents proof of achievements, making them easy to assess in competition, internship, and job selections.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     problem:
-      "Pencapaian, sertifikat, dan karya tersebar di banyak tempat, sehingga penyeleksi sulit menilai dengan cepat saat seleksi lomba, magang, atau pekerjaan.",
+      "Achievements, certificates, and works are scattered across many places, making it hard for selectors to assess them quickly in competition, internship, or job selections.",
     solution:
-      "Aplikasi yang mengumpulkan bukti pencapaian di satu tempat dan menyajikannya secara terstruktur, sehingga proses penyeleksian jadi lebih mudah.",
+      "An app that gathers proof of achievements in one place and presents them in a structured way, making the selection process easier.",
     decisions: [
-      "Memakai Next.js agar halaman cepat dimuat dan mudah dikembangkan",
-      "Memakai TypeScript agar data terstruktur dan minim error",
+      "Used Next.js so pages load fast and are easy to develop",
+      "Used TypeScript to keep data structured and reduce errors",
     ],
-    results: ["Sedang dalam pengembangan"],
+    results: ["Under development"],
   },
 ];

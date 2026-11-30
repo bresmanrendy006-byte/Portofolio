@@ -3,16 +3,16 @@ export type Certificate = {
   title: string;
   issuer: string;
   year: number;
-  image: string; // file di public/certs/
+  image: string; // file in public/certs/
   credentialUrl?: string;
 };
 
 export const certificates: Certificate[] = [
   {
     id: "elination-uiux",
-    title: "Juara 3 Lomba UI/UX",
+    title: "3rd Place, UI/UX Competition",
     issuer:
-      "Elination 2026, DPTEI Fakultas Teknik Universitas Negeri Yogyakarta",
+      "Elination 2026, DPTEI, Faculty of Engineering, Universitas Negeri Yogyakarta",
     year: 2026,
     image: "/certs/elination-uiux.webp",
   },
