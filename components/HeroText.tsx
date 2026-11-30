@@ -24,9 +24,9 @@ export default function HeroText() {
       </motion.p>
       <motion.h1
         variants={item}
-        className="mt-2 text-4xl font-bold sm:text-5xl"
+        className="mt-2 text-4xl font-bold sm:text-4xl lg:text-5xl"
       >
-        Rendy Bresman S
+      Rendy Bresman&nbsp;S
       </motion.h1>
       <motion.p
         variants={item}

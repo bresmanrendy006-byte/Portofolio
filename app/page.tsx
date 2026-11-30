@@ -4,14 +4,18 @@ import HeroCharacter from "@/components/HeroCharacter";
 import HeroText from "@/components/HeroText";
 import CertificatesSection from "@/components/CertificatesSection";
 import ContactForm from "@/components/ContactForm";
+import HeroScene from "@/components/HeroScene";
 
 export default function Home() {
   return (
     <main className="mx-auto max-w-4xl px-6 py-20">
-      <section className="grid items-center gap-10 sm:grid-cols-2">
-        <HeroText />
-        <HeroCharacter />
-      </section>
+      <div className="relative isolate p-6 sm:p-10">
+        <HeroScene />
+        <section className="grid items-center gap-10 sm:grid-cols-2">
+          <HeroText />
+          <HeroCharacter />
+        </section>
+      </div>
 
       <section id="projects" className="mt-20 scroll-mt-20">
         <h2 className="text-2xl font-semibold">Featured Projects</h2>
