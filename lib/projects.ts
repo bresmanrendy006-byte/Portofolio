@@ -80,5 +80,25 @@ export const projects: Project[] = [
       "Live and in active development, with 44 commits from me",
       "Currently used by friends and students around me who take a probability and statistics course",
     ],
+    images: [
+      {
+        src: "/projects/probstat-mudah/beranda.webp",
+        alt: "Probstat Mudah home page with an interactive dice demo and a headline about learning probability and statistics",
+        width: 1200,
+        height: 542,
+      },
+      {
+        src: "/projects/probstat-mudah/kalkulator.webp",
+        alt: "Probstat Mudah calculator on the Statistics tab, with panels for results, solution steps, and charts",
+        width: 1200,
+        height: 542,
+      },
+      {
+        src: "/projects/probstat-mudah/materi.webp",
+        alt: "Probstat Mudah lesson list grouped by topic and filterable by high school or university level",
+        width: 1200,
+        height: 540,
+      },
+    ],
   },
 ];
