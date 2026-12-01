@@ -57,20 +57,4 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    slug: "future-evidence",
-    title: "Future Evidence",
-    summary:
-      "An app that organizes and presents proof of achievements, making them easy to assess in competition, internship, and job selections.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    problem:
-      "Achievements, certificates, and works are scattered across many places, making it hard for selectors to assess them quickly in competition, internship, or job selections.",
-    solution:
-      "An app that gathers proof of achievements in one place and presents them in a structured way, making the selection process easier.",
-    decisions: [
-      "Used Next.js so pages load fast and are easy to develop",
-      "Used TypeScript to keep data structured and reduce errors",
-    ],
-    results: ["Under development"],
-  },
 ];
