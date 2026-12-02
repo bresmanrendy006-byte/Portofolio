@@ -37,29 +37,39 @@ export default function ProjectGallery({ images }: { images: Img[] }) {
 
   return (
     <>
-      <div className="mt-10 flex gap-4 overflow-x-auto pb-2">
-        {images.map((img, i) => (
-          <motion.button
-            key={img.src}
-            type="button"
-            onClick={() => setIndex(i)}
-            aria-label={`Enlarge: ${img.alt}`}
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
-            whileHover={reduce ? undefined : { y: -6 }}
-            className="shrink-0 cursor-zoom-in"
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              width={img.width}
-              height={img.height}
-              className="h-[420px] w-auto rounded-xl border border-neutral-200 shadow-sm dark:border-neutral-800"
-            />
-          </motion.button>
-        ))}
+      <div className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-2">
+          {images.map((img, i) => {
+          const landscape = img.width > img.height;
+          return (
+            <motion.button
+              key={img.src}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Enlarge: ${img.alt}`}
+              initial={reduce ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.12, ease: "easeOut" }}
+              whileHover={reduce ? undefined : { y: -6 }}
+              className={`shrink-0 cursor-zoom-in snap-start ${
+                landscape ? "w-[85vw] sm:w-auto" : ""
+              }`}
+            >
+              <Image
+                src={img.src}
+                alt={img.alt}
+                width={img.width}
+                height={img.height}
+                sizes={landscape ? "(max-width: 640px) 85vw, 930px" : "190px"}
+                className={`block rounded-xl border border-neutral-200 shadow-sm dark:border-neutral-800 ${
+                landscape
+                    ? "h-auto w-full sm:h-[420px] sm:w-auto"
+                    : "h-[420px] w-auto"
+                }`}
+              />
+            </motion.button>
+          );
+        })}
       </div>
 
       {index !== null && (
