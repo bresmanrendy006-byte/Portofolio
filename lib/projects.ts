@@ -66,6 +66,7 @@ export const projects: Project[] = [
       "A team project of 5 people. I handled all of the code, both backend and frontend, and the other 4 members created the video lessons. We built it because many students struggle with probability and statistics: finding learning materials, practicing questions, using calculators, and finding video lessons.",
     stack: ["Next.js", "React", "Tailwind CSS", "Supabase", "Chart.js", "KaTeX"],
     demoUrl: "https://probstat-mudah.vercel.app",
+    repoUrl: "https://github.com/bresmanrendy006-byte/probstat-mudah",
     problem:
       "Many students find probability and statistics hard because finding materials, practicing questions, using calculators, and watching video lessons are spread across different places.",
     solution:
