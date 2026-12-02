@@ -17,6 +17,7 @@ const COLS = 5;
 const MIN_MS = 1600; // durasi minimum layar loading
 const MAX_MS = 4000; // batas tunggu jika halaman lambat
 const ZOOM_MS = 800;
+const FAILSAFE_S = 8; // pengaman CSS bila JS gagal termuat
 
 type Phase = "intro" | "zoom" | "done";
 
@@ -64,57 +65,64 @@ export default function Preloader() {
   const zoom = phase === "zoom";
 
   return (
-    <motion.div
-      role="status"
-      aria-label="Loading"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black ${
-        zoom ? "pointer-events-none" : ""
-      }`}
-      animate={{ opacity: zoom ? 0 : 1 }}
-      transition={{ duration: zoom ? 0.5 : 0, delay: zoom ? 0.3 : 0 }}
-    >
-      {/* Zoom berpusat di lubang huruf R (kolom 2.5 dari 5, baris 2 dari 7) */}
+    <>
+      {/* Pengaman: jika JS gagal, overlay tetap hilang lewat CSS murni */}
+      <style>{`@keyframes preloader-failsafe{from{opacity:1;visibility:visible}to{opacity:0;visibility:hidden}}`}</style>
       <motion.div
-        className="grid grid-cols-5 gap-[3px] will-change-transform"
-        style={{ transformOrigin: "50% 28.6%" }}
-        animate={{ scale: zoom ? 50 : 1 }}
-        transition={{
-          duration: ZOOM_MS / 1000,
-          ease: [0.7, 0, 0.84, 0],
+        role="status"
+        aria-label="Loading"
+        className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black ${
+          zoom ? "pointer-events-none" : ""
+        }`}
+        style={{
+          animation: `preloader-failsafe 0.4s ease ${FAILSAFE_S}s forwards`,
         }}
-      >
-        {R.flatMap((row, r) =>
-          row.split("").map((cell, c) => (
-            <motion.div
-              key={`${r}-${c}`}
-              className={`h-3 w-3 sm:h-4 sm:w-4 ${
-                cell === "1" ? "bg-white" : "bg-transparent"
-              }`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: cell === "1" ? 1 : 0 }}
-              transition={{ duration: 0.2, delay: (r * COLS + c) * 0.025 }}
-            />
-          ))
-        )}
-      </motion.div>
-
-      <motion.div
-        className="mt-10 flex flex-col items-center gap-3"
         animate={{ opacity: zoom ? 0 : 1 }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: zoom ? 0.5 : 0, delay: zoom ? 0.3 : 0 }}
       >
-        <div className="h-[3px] w-40 bg-white/20">
-          <motion.div
-            className="h-full bg-white"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: MIN_MS / 1000, ease: "linear" }}
-          />
-        </div>
-        <p className="font-mono text-xs uppercase tracking-[0.4em] text-white/70">
-          Loading
-        </p>
+        {/* Zoom berpusat di lubang huruf R (kolom 2.5 dari 5, baris 2 dari 7) */}
+        <motion.div
+          className="grid grid-cols-5 gap-[3px] will-change-transform"
+          style={{ transformOrigin: "50% 28.6%" }}
+          animate={{ scale: zoom ? 50 : 1 }}
+          transition={{
+            duration: ZOOM_MS / 1000,
+            ease: [0.7, 0, 0.84, 0],
+          }}
+        >
+          {R.flatMap((row, r) =>
+            row.split("").map((cell, c) => (
+              <motion.div
+                key={`${r}-${c}`}
+                className={`h-3 w-3 sm:h-4 sm:w-4 ${
+                  cell === "1" ? "bg-white" : "bg-transparent"
+                }`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: cell === "1" ? 1 : 0 }}
+                transition={{ duration: 0.2, delay: (r * COLS + c) * 0.025 }}
+              />
+            ))
+          )}
+        </motion.div>
+
+        <motion.div
+          className="mt-10 flex flex-col items-center gap-3"
+          animate={{ opacity: zoom ? 0 : 1 }}
+          transition={{ duration: 0.2 }}
+        >
+          <div className="h-[3px] w-40 bg-white/20">
+            <motion.div
+              className="h-full bg-white"
+              initial={{ width: "0%" }}
+              animate={{ width: "100%" }}
+              transition={{ duration: MIN_MS / 1000, ease: "linear" }}
+            />
+          </div>
+          <p className="font-mono text-xs uppercase tracking-[0.4em] text-white/70">
+            Loading
+          </p>
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </>
   );
 }
