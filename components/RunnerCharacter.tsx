@@ -23,6 +23,7 @@ const WIDTH = 48; // px, harus sama dengan w-12
 export default function RunnerCharacter() {
   const reduce = useReducedMotion();
   const [frame, setFrame] = useState(0);
+  const [flip, setFlip] = useState(false);
   const acc = useRef(0);
   const prevY = useRef(0);
   const { scrollY, scrollYProgress } = useScroll();
@@ -38,12 +39,14 @@ export default function RunnerCharacter() {
   );
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    acc.current += Math.abs(y - prevY.current);
+    const delta = y - prevY.current;
+    if (delta !== 0) setFlip(delta < 0);
+    acc.current += Math.abs(delta);
     prevY.current = y;
     if (acc.current >= STEP_PX) {
       const steps = Math.floor(acc.current / STEP_PX);
       acc.current -= steps * STEP_PX;
-      setFrame((f) => (f + 1) % FRAMES.length);
+      setFrame((f) => (f + steps) % FRAMES.length);
     }
   });
 
@@ -55,7 +58,10 @@ export default function RunnerCharacter() {
       className="pointer-events-none fixed bottom-0 z-40 hidden w-12 sm:block"
       style={{ left }}
     >
-      <div className="relative">
+      <div
+        className="relative"
+        style={{ transform: flip ? "scaleX(-1)" : "none" }}
+      >
         {FRAMES.map((src, i) => (
           <Image
             key={src}
